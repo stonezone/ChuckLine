@@ -1,0 +1,44 @@
+#root {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 3rem 1.5rem;
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.hero {
+  background: #0f172a;
+  color: #f8fafc;
+  border-radius: 16px;
+  padding: 2rem;
+  box-shadow: 0 20px 30px rgba(15, 23, 42, 0.25);
+}
+
+.hero h1 {
+  margin-bottom: 0.75rem;
+}
+
+.status {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 1.5rem;
+  border: 1px solid #e2e8f0;
+}
+
+.status h2 {
+  margin-bottom: 0.5rem;
+}
+
+.status ol {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.status li + li {
+  margin-top: 0.5rem;
+}

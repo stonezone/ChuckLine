@@ -1,0 +1,102 @@
+{
+  "mcpServers": {
+    "postgres": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-postgres",
+        "${POSTGRES_CONNECTION_URL}"
+      ],
+      "env": {
+        "POSTGRES_CONNECTION_URL": "postgresql://username:password@host:5432/database"
+      }
+    },
+    "sendgrid": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "sendgrid-mcp-server"
+      ],
+      "env": {
+        "SENDGRID_API_KEY": "${SENDGRID_API_KEY}",
+        "FROM_EMAIL": "noreply@chuckharlan.com"
+      }
+    },
+    "calendly": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "calendly-mcp-server"
+      ],
+      "env": {
+        "CALENDLY_API_KEY": "${CALENDLY_API_KEY}",
+        "CALENDLY_USER_URI": "${CALENDLY_USER_URI}",
+        "CALENDLY_ORGANIZATION_URI": "${CALENDLY_ORGANIZATION_URI}"
+      }
+    },
+    "google-calendar": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@cocal/google-calendar-mcp"
+      ],
+      "env": {
+        "GOOGLE_OAUTH_CREDENTIALS": "./credentials/google-oauth.json"
+      }
+    },
+    "filesystem": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-filesystem",
+        "./knowledge_base"
+      ],
+      "description": "Filesystem access for knowledge base documents"
+    },
+    "huggingface": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@llmindset/hf-mcp-server"
+      ],
+      "env": {
+        "HF_API_TOKEN": "${HF_API_TOKEN}"
+      }
+    },
+    "aws-secrets": {
+      "command": "node",
+      "args": [
+        "./mcp-servers/aws-secrets-bridge.js"
+      ],
+      "env": {
+        "AWS_REGION": "us-east-1",
+        "AWS_ACCESS_KEY_ID": "${AWS_ACCESS_KEY_ID}",
+        "AWS_SECRET_ACCESS_KEY": "${AWS_SECRET_ACCESS_KEY}"
+      },
+      "description": "AWS Secrets Manager integration (requires custom bridge)"
+    },
+    "azure-keyvault": {
+      "command": "node",
+      "args": [
+        "./mcp-servers/azure-keyvault-bridge.js"
+      ],
+      "env": {
+        "AZURE_TENANT_ID": "${AZURE_TENANT_ID}",
+        "AZURE_CLIENT_ID": "${AZURE_CLIENT_ID}",
+        "AZURE_CLIENT_SECRET": "${AZURE_CLIENT_SECRET}",
+        "AZURE_KEY_VAULT_URL": "${AZURE_KEY_VAULT_URL}"
+      },
+      "description": "Azure Key Vault integration (requires custom bridge)"
+    },
+    "voice-mcp": {
+      "command": "node",
+      "args": [
+        "./mcp-servers/voice-stub.js"
+      ],
+      "env": {
+        "VOICE_API_ENDPOINT": "http://localhost:8000/api/voice"
+      },
+      "description": "Voice MCP placeholder for future STT/TTS integration"
+    }
+  }
+}
